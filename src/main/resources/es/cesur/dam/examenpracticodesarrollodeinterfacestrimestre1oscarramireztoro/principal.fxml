@@ -14,7 +14,7 @@
 
 <?import java.net.URL?>
 <?import javafx.scene.control.ComboBox?>
-<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.veterinaria.controller.PrincipalController">
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.controllers.PrincipalController">
     <stylesheets>
         <URL value="@estilos.css" />
     </stylesheets>
@@ -50,12 +50,12 @@
         </TableView>
     </center>
     <right>
-        <VBox prefWidth="220.0" spacing="10.0" BorderPane.alignment="CENTER">
+        <VBox prefWidth="230.0" spacing="10.0" BorderPane.alignment="CENTER">
             <children>
-                <Label text="Resumen" />
-                <Label fx:id="lblResumenNombre" text="Mascota: -" />
-                <Label fx:id="lblResumenPropietario" text="Propietario: -" />
-                <Label fx:id="lblTotalMascotas" text="Total mascotas: 0" />
+                <Label text="Resumen del Negocio" />
+                <Label text="Mascotas por especie:" />
+                <Label fx:id="lblMascotasPorEspecie" text="-" wrapText="true" />
+                <Label fx:id="lblTotalFacturado" text="Total facturado: 0.00 €" />
             </children>
             <padding>
                 <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
