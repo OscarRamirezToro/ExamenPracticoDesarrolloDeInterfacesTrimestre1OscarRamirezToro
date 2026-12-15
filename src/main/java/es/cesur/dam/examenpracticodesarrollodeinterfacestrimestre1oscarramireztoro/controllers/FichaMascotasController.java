@@ -10,6 +10,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -52,9 +53,10 @@ public class FichaMascotasController {
         colFecha.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getFecha()));
         colMotivo.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getMotivo()));
         colImporte.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getImporte()));
+
+        dpFechaVisita.setValue(LocalDate.now());
     }
 
-    // Método llamado desde PrincipalController al abrir la ficha
     public void setMascota(Mascota mascota) {
         this.mascotaActual = mascota;
         cargarDatosMascota();
@@ -82,7 +84,44 @@ public class FichaMascotasController {
 
     @FXML
     private void handleRegistrarVisita(ActionEvent event) {
-        // Siguiente paso
+        LocalDate fecha = dpFechaVisita.getValue();
+        String motivo = txtMotivo.getText() == null ? "" : txtMotivo.getText().trim();
+        String textoImporte = txtImporte.getText() == null ? "" : txtImporte.getText().trim().replace(",", ".");
+
+        double importe;
+        try {
+            importe = Double.parseDouble(textoImporte);
+        } catch (NumberFormatException e) {
+            mostrarAviso("Importe inválido", "Introduce un importe numérico válido.");
+            return;
+        }
+
+        try {
+            Visita nueva = visitaService.registrarVisita(mascotaActual.getId(), fecha, motivo, importe);
+
+            // Actualizar última visita en el objeto en memoria y en pantalla
+            if (mascotaActual.getUltima_visita() == null || nueva.getFecha().isAfter(mascotaActual.getUltima_visita())) {
+                mascotaActual.setUltima_visita(nueva.getFecha());
+                lblUltimaVisita.setText("Última visita: " + mascotaActual.getUltima_visita());
+            }
+
+            // Limpiar campos y refrescar tabla y totales
+            txtMotivo.clear();
+            txtImporte.clear();
+            dpFechaVisita.setValue(LocalDate.now());
+            cargarHistorial();
+
+        } catch (IllegalArgumentException e) {
+            mostrarAviso("Datos incorrectos", e.getMessage());
+        }
+    }
+
+    private void mostrarAviso(String cabecera, String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.WARNING);
+        alerta.setTitle("Aviso");
+        alerta.setHeaderText(cabecera);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
     }
 
     @FXML
