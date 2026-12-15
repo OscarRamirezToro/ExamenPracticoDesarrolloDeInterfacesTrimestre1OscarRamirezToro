@@ -9,15 +9,14 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<?import java.net.URL?>
-<BorderPane prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.veterinaria.controller.FichaMascotaController">
-    <stylesheets>
-        <URL value="@estilos.css" />
-    </stylesheets>
+<BorderPane prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.controllers.FichaMascotaController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10.0" BorderPane.alignment="CENTER">
             <children>
@@ -32,46 +31,30 @@
         </HBox>
     </top>
     <center>
-        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+        <VBox spacing="12.0" BorderPane.alignment="CENTER">
             <children>
-                <HBox spacing="20.0">
+                <GridPane hgap="15.0" vgap="5.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="25.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="25.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
                     <children>
-                        <Label fx:id="lblChip" text="Chip: -" />
-                        <Label fx:id="lblNombre" text="Nombre: -" />
-                        <Label fx:id="lblEspecie" text="Especie: -" />
-                        <Label fx:id="lblPropietario" text="Propietario: -" />
+                        <Label fx:id="lblId" text="ID: -" />
+                        <Label fx:id="lblNombre" text="Nombre: -" GridPane.columnIndex="1" />
+                        <Label fx:id="lblEspecie" text="Especie: -" GridPane.columnIndex="2" />
+                        <Label fx:id="lblFechaNac" text="Nacimiento: -" GridPane.rowIndex="1" />
+                        <Label fx:id="lblDueno" text="Dueño: -" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label fx:id="lblTelefono" text="Teléfono: -" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                     </children>
-                </HBox>
+                </GridPane>
+                <Label fx:id="lblUltimaVisita" text="Última visita: -" />
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
-                        <DatePicker fx:id="dpFechaVisita" promptText="Fecha visita" />
+                        <DatePicker fx:id="dpFechaVisita" prefWidth="140.0" promptText="Fecha visita" />
                         <TextField fx:id="txtMotivo" promptText="Motivo / Diagnóstico..." HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnRegistrarVisita" mnemonicParsing="false" onAction="#handleRegistrarVisita" text="Registrar Visita" />
-                    </children>
-                </HBox>
-                <TableView fx:id="tablaVisitas" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="colFecha" prefWidth="150.0" text="Fecha" />
-                        <TableColumn fx:id="colMotivo" prefWidth="550.0" text="Motivo / Tratamiento" />
-                    </columns>
-                    <columnResizePolicy>
-                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                    </columnResizePolicy>
-                </TableView>
-            </children>
-            <padding>
-                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-            </padding>
-        </VBox>
-    </center>
-    <bottom>
-        <HBox alignment="CENTER_RIGHT" spacing="10.0" BorderPane.alignment="CENTER">
-            <children>
-                <Label fx:id="lblTotalVisitas" text="Total de visitas: 0" />
-            </children>
-            <padding>
-                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-            </padding>
-        </HBox>
-    </bottom>
-</BorderPane>
+                        <TextField fx:id="txt
