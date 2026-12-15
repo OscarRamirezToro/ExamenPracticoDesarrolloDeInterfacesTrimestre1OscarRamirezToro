@@ -1,0 +1,193 @@
+/* ==========================================================================
+   VARIABLES GLOBALES Y CONFIGURACIÓN BASE (ROOT)
+   ========================================================================== */
+.root {
+    /* Paleta de colores principales */
+    -fx-color-primario: #2E7D6B;
+    -fx-color-primario-hover: #246355;
+    -fx-color-primario-pressed: #1B4B40;
+
+    -fx-color-secundario: #F28C2B;
+    -fx-color-secundario-hover: #D9771E;
+    -fx-color-secundario-pressed: #B86214;
+
+    /* Blancos y grises para fondos y textos */
+    -fx-bg-principal: #F4F6F7;
+    -fx-bg-tarjeta: #FFFFFF;
+    -fx-borde-suave: #DCE1E5;
+
+    -fx-texto-oscuro: #222B2E;
+    -fx-texto-gris: #5A686E;
+    -fx-texto-blanco: #FFFFFF;
+
+    /* Tipografía base (14pt) */
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14pt;
+    -fx-background-color: -fx-bg-principal;
+    -fx-text-fill: -fx-texto-oscuro;
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA (CLASES PERSONALIZADAS PARA ETIQUETAS)
+   ========================================================================== */
+.label {
+    -fx-font-size: 14pt;
+    -fx-text-fill: -fx-texto-oscuro;
+}
+
+.titulo {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-texto-oscuro;
+}
+
+.subtitulo {
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-texto-gris;
+}
+
+/* ==========================================================================
+   CABECERAS Y CONTENEDORES
+   ========================================================================== */
+.cabecera {
+    -fx-background-color: -fx-color-primario;
+    -fx-padding: 15px 20px;
+}
+
+.cabecera .label,
+.cabecera .titulo,
+.cabecera .subtitulo {
+    -fx-text-fill: -fx-texto-blanco;
+}
+
+.tarjeta {
+    -fx-background-color: -fx-bg-tarjeta;
+    -fx-background-radius: 8px;
+    -fx-border-color: -fx-borde-suave;
+    -fx-border-radius: 8px;
+    -fx-padding: 16px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.06), 8, 0, 0, 2);
+}
+
+/* ==========================================================================
+   BOTONES
+   ========================================================================== */
+/* Botón principal (Verde #2E7D6B) */
+.button {
+    -fx-background-color: -fx-color-primario;
+    -fx-text-fill: -fx-texto-blanco;
+    -fx-font-size: 14pt;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -fx-color-primario-hover;
+}
+
+.button:pressed {
+    -fx-background-color: -fx-color-primario-pressed;
+}
+
+/* Botón de acción destacada (Naranja #F28C2B) */
+.button-destacado {
+    -fx-background-color: -fx-color-secundario;
+    -fx-text-fill: -fx-texto-blanco;
+}
+
+.button-destacado:hover {
+    -fx-background-color: -fx-color-secundario-hover;
+}
+
+.button-destacado:pressed {
+    -fx-background-color: -fx-color-secundario-pressed;
+}
+
+/* ==========================================================================
+   CAMPOS DE TEXTO Y CONTROLES DE FORMULARIO
+   ========================================================================== */
+.text-field, .password-field, .text-area, .combo-box {
+    -fx-background-color: -fx-bg-tarjeta;
+    -fx-border-color: -fx-borde-suave;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 6px 10px;
+    -fx-font-size: 14pt;
+    -fx-text-fill: -fx-texto-oscuro;
+}
+
+.text-field:focused, .password-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-border-color: -fx-color-primario;
+    -fx-border-width: 1.5px;
+}
+
+/* ==========================================================================
+   ELEMENTOS SELECCIONADOS (TABLAS, LISTAS, CHECKBOX, RADIOBUTTON)
+   ========================================================================== */
+/* Tablas */
+.table-view {
+    -fx-background-color: -fx-bg-tarjeta;
+    -fx-border-color: -fx-borde-suave;
+    -fx-font-size: 14pt;
+}
+
+.table-view .column-header {
+    -fx-background-color: -fx-color-primario;
+    -fx-padding: 8px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -fx-texto-blanco;
+    -fx-font-weight: bold;
+}
+
+/* Fila seleccionada en Tabla o Lista en Naranja (#F28C2B) */
+.table-row-cell:filled:selected,
+.table-row-cell:filled:selected:focused,
+.list-cell:filled:selected,
+.list-cell:filled:selected:focused {
+    -fx-background-color: -fx-color-secundario;
+    -fx-text-fill: -fx-texto-blanco;
+}
+
+.table-row-cell:filled:selected .text,
+.list-cell:filled:selected .text {
+    -fx-fill: -fx-texto-blanco;
+}
+
+/* CheckBox y RadioButton seleccionados */
+.check-box:selected .box,
+.radio-button:selected .radio {
+    -fx-background-color: -fx-color-secundario;
+    -fx-border-color: -fx-color-secundario;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: -fx-texto-blanco;
+}
+
+.radio-button:selected .dot {
+    -fx-background-color: -fx-texto-blanco;
+}
+
+/* Pestañas (TabPane) */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: -fx-bg-principal;
+}
+
+.tab-pane .tab {
+    -fx-background-color: -fx-borde-suave;
+    -fx-padding: 8px 16px;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: -fx-color-secundario;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -fx-texto-blanco;
+    -fx-font-weight: bold;
+}
