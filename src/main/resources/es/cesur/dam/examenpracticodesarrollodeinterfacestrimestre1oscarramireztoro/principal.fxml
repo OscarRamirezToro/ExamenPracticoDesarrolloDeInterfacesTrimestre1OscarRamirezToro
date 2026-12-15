@@ -13,6 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <?import java.net.URL?>
+<?import javafx.scene.control.ComboBox?>
 <BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.veterinaria.controller.PrincipalController">
     <stylesheets>
         <URL value="@estilos.css" />
@@ -23,7 +24,8 @@
                 <ImageView fx:id="imgLogo" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" />
                 <Label text="Clínica Veterinaria - Óscar Ramírez Toro" />
                 <Region HBox.hgrow="ALWAYS" />
-                <TextField fx:id="txtBuscar" promptText="Buscar mascota..." />
+                <TextField fx:id="txtBuscar" promptText="Buscar por nombre..." />
+                <ComboBox fx:id="cmbFiltroEspecie" prefWidth="140.0" promptText="Especie" />
                 <Button fx:id="btnBaja" disable="true" mnemonicParsing="false" onAction="#handleBaja" text="Dar de Baja" />
             </children>
             <padding>
