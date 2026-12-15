@@ -1,24 +1,30 @@
-package es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.controller;
+package es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.controllers;
 
 import es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.models.Mascota;
-import es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.service.MascotaService;
+import es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.services.MascotaService;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 
+import java.util.Set;
+import java.util.stream.Collectors;
+
 public class PrincipalController {
 
     @FXML private ImageView imgLogo;
     @FXML private TextField txtBuscar;
+    @FXML private ComboBox<String> cmbFiltroEspecie;
     @FXML private Button btnBaja;
 
     @FXML private TableView<Mascota> tablaMascotas;
@@ -33,6 +39,7 @@ public class PrincipalController {
 
     private final MascotaService mascotaService = new MascotaService();
     private ObservableList<Mascota> listaMascotas;
+    private FilteredList<Mascota> listaFiltrada;
 
     @FXML
     public void initialize() {
@@ -42,12 +49,43 @@ public class PrincipalController {
         colPropietario.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getNombre_dueno()));
 
         cargarMascotas();
+        configurarFiltros();
     }
 
     private void cargarMascotas() {
         listaMascotas = FXCollections.observableArrayList(mascotaService.listarTodas());
-        tablaMascotas.setItems(listaMascotas);
+        listaFiltrada = new FilteredList<>(listaMascotas, p -> true);
+        tablaMascotas.setItems(listaFiltrada);
         lblTotalMascotas.setText("Total mascotas: " + listaMascotas.size());
+    }
+
+    private void configurarFiltros() {
+        // Cargar especies únicas dinámicamente + opción "Todas"
+        Set<String> especies = listaMascotas.stream()
+                .map(Mascota::getEspecie)
+                .collect(Collectors.toSet());
+        cmbFiltroEspecie.getItems().add("Todas");
+        cmbFiltroEspecie.getItems().addAll(especies);
+        cmbFiltroEspecie.setValue("Todas");
+
+        // Escuchar cambios al instante en el texto y en el combo
+        txtBuscar.textProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
+        cmbFiltroEspecie.valueProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
+    }
+
+    private void aplicarFiltros() {
+        String texto = txtBuscar.getText() == null ? "" : txtBuscar.getText().toLowerCase().trim();
+        String especieSeleccionada = cmbFiltroEspecie.getValue();
+
+        listaFiltrada.setPredicate(mascota -> {
+            boolean coincideNombre = texto.isEmpty() ||
+                    mascota.getNombre().toLowerCase().contains(texto);
+            boolean coincideEspecie = especieSeleccionada == null ||
+                    especieSeleccionada.equals("Todas") ||
+                    mascota.getEspecie().equalsIgnoreCase(especieSeleccionada);
+
+            return coincideNombre && coincideEspecie;
+        });
     }
 
     @FXML

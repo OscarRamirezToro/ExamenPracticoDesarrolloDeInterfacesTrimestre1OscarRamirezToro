@@ -1,4 +1,4 @@
-package es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.service;
+package es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.services;
 
 import es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.dao.MascotaDAO;
 import es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.dao.VisitaDAO;
