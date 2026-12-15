@@ -1,6 +1,7 @@
 package es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.controllers;
 
 import es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.models.Mascota;
+import es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.models.Visita;
 import es.cesur.dam.examenpracticodesarrollodeinterfacestrimestre1oscarramireztoro.services.MascotaService;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -19,6 +20,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -36,9 +38,8 @@ public class PrincipalController {
     @FXML private TableColumn<Mascota, String> colEspecie;
     @FXML private TableColumn<Mascota, String> colPropietario;
 
-    @FXML private Label lblResumenNombre;
-    @FXML private Label lblResumenPropietario;
-    @FXML private Label lblTotalMascotas;
+    @FXML private Label lblMascotasPorEspecie;
+    @FXML private Label lblTotalFacturado;
 
     private final MascotaService mascotaService = new MascotaService();
     private ObservableList<Mascota> listaMascotas;
@@ -51,7 +52,6 @@ public class PrincipalController {
         colEspecie.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEspecie()));
         colPropietario.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getNombre_dueno()));
 
-        // Activar/desactivar botón Baja según selección en la tabla
         tablaMascotas.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel) -> {
             btnBaja.setDisable(newSel == null);
         });
@@ -64,7 +64,28 @@ public class PrincipalController {
         listaMascotas = FXCollections.observableArrayList(mascotaService.listarTodas());
         listaFiltrada = new FilteredList<>(listaMascotas, p -> true);
         tablaMascotas.setItems(listaFiltrada);
-        lblTotalMascotas.setText("Total mascotas: " + listaMascotas.size());
+        actualizarResumen();
+    }
+
+    private void actualizarResumen() {
+        // Contar mascotas agrupadas por especie
+        Map<String, Long> conteoPorEspecie = listaMascotas.stream()
+                .collect(Collectors.groupingBy(Mascota::getEspecie, Collectors.counting()));
+
+        String textoEspecies = conteoPorEspecie.entrySet().stream()
+                .map(entry -> entry.getKey() + ": " + entry.getValue())
+                .collect(Collectors.joining("\n"));
+
+        lblMascotasPorEspecie.setText(textoEspecies.isEmpty() ? "Sin mascotas" : textoEspecies);
+
+        // Sumar importe de todas las visitas de todas las mascotas
+        double totalFacturado = listaMascotas.stream()
+                .filter(m -> m.getVisitas() != null)
+                .flatMap(m -> m.getVisitas().stream())
+                .mapToDouble(Visita::getImporte)
+                .sum();
+
+        lblTotalFacturado.setText(String.format("Total facturado: %.2f €", totalFacturado));
     }
 
     private void configurarFiltros() {
@@ -108,7 +129,7 @@ public class PrincipalController {
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
             mascotaService.eliminarMascotaConHistorial(seleccionada.getId());
             listaMascotas.remove(seleccionada);
-            lblTotalMascotas.setText("Total mascotas: " + listaMascotas.size());
+            actualizarResumen();
         }
     }
 }
