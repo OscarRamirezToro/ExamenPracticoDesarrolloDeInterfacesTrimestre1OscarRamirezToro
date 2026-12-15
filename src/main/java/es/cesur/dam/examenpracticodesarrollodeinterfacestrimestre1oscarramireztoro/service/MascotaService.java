@@ -40,7 +40,6 @@ public class MascotaService {
             throw new IllegalArgumentException("El nombre del dueño es obligatorio.");
         }
 
-        // Una mascota recién dada de alta sin visitas aún tiene ultima_visita a null
         Mascota nueva = new Mascota(0, nombre, especie, fechaNacimiento, nombreDueno, telefonoDueno, null);
         return mascotaDAO.insertar(nueva);
     }
@@ -58,7 +57,6 @@ public class MascotaService {
             return false;
         }
 
-        // Integridad referencial: eliminamos primero sus visitas asociadas
         List<Visita> visitasAsociadas = visitaDAO.obtenerPorMascota(idMascota);
         for (Visita v : visitasAsociadas) {
             visitaDAO.eliminar(v.getId());
